@@ -1,0 +1,107 @@
+# Tessel Browser
+
+![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B%20(API%2026%E2%80%9334)-3DDC84?logo=android&logoColor=white)
+![Version](https://img.shields.io/badge/Version-1.2.1-4F8CFF)
+![APK Size](https://img.shields.io/badge/APK%20Size-~80%20KB-34D399)
+![License](https://img.shields.io/badge/License-MIT-A78BFA)
+
+**Tessel** is an ultra-lightweight, native Android Java browser engineered specifically for **low-RAM Android tablets and phones** (optimized for **Android 13 / 3 GB RAM**). Instead of bundling a heavy multi-process engine like Chromium or Gecko, Tessel uses the system's built-in `Android System WebView` with aggressive RAM management, ad/popup blocking, and a zero-bloat native UI.
+
+---
+
+## Features
+
+| Category | What Tessel Does |
+| :--- | :--- |
+| **Ultra-Light Footprint** | Pure native Android Java (`~80 KB` APK), zero external libraries, zero splash screen, instant launch. |
+| **1-Active-Tab RAM Saver** | Only **1 `WebView`** stays active in RAM at a time. Background tabs hibernate (storing only URL, title, and scroll state), and the Home screen pauses the WebView to free CPU and memory. |
+| **Ad, Tracker & Popup Shield** | Built-in `AdBlocker` blocks major ad networks, trackers, crypto-miners, popup windows, and suspicious `intent://` redirects via `shouldInterceptRequest` and `onCreateWindow`. |
+| **Modern Bottom-Sheet UI** | Clean dark bottom-sheet 3-dot menu (quick action icons + toggle chips) and a 2-column card-based Tab Switcher showing `ACTIVE` and `SLEEPING` states. |
+| **In-App Download Manager** | Live progress bar, bytes downloaded, completion status, direct file open, and real device deletion (`Delete` / `Delete All`) synced with Android `DownloadManager`. |
+| **Media & Streaming** | Fullscreen HTML5 video playback with automatic landscape orientation and DRM (`RESOURCE_PROTECTED_MEDIA_ID`) permission handling for Spotify Web and streaming platforms. |
+| **Lite & Privacy Controls** | One-tap toggles for **AdBlock**, **JavaScript**, **Images**, **Desktop Site**, **Web Dark Mode**, and **Incognito Mode**, plus **Free RAM / Clear Cache**. |
+| **GitHub Auto-Update Checker** | Built-in `UpdateChecker` queries GitHub Releases so users can check and download newer APKs directly from **Menu → About & Check Updates**. |
+
+---
+
+## Download
+
+Get the latest signed APK from [**Releases**](https://github.com/jdhurwe2409-ctrl/Tessel-Browser-/releases/latest).
+
+1. Download `Tessel.apk`.
+2. Open the APK on your Android device and allow *Install from unknown sources* if prompted.
+3. For future updates, tap **Menu (`⋮`) → About & Check Updates** inside Tessel.
+
+---
+
+## Project Structure
+
+```text
+Tessel-Browser-/
+├── AndroidManifest.xml                  # App metadata, permissions, versionCode/versionName
+├── build_apk.sh                         # One-command aapt2 + javac + d8 + apksigner build script
+├── res/
+│   ├── drawable/                        # Vector UI icons, brand shortcut logos & dark shapes
+│   ├── layout/activity_main.xml         # Flat, fast main browser layout
+│   └── values/                          # Colors, strings, and dark material styles
+└── src/com/jitendra/swiftlite/
+    ├── AppConfig.java                   # Version constants & GitHub Releases repo slug
+    ├── AdBlocker.java                   # Domain & keyword ad/tracker/popup blocker
+    ├── BrowserStore.java                # Lightweight SharedPreferences JSON store
+    ├── MainActivity.java                # Core browser, sheets, downloads & RAM manager
+    ├── TabEntry.java                    # Hibernated tab state model
+    └── UpdateChecker.java               # GitHub Releases API update checker
+```
+
+---
+
+## Build from Source
+
+Requires Android SDK `android.jar` (`API 34`), `aapt2`, `javac` (JDK 11+), `d8`, `zip`, `keytool`, and `apksigner`.
+
+```bash
+chmod +x build_apk.sh
+bash build_apk.sh
+```
+
+> **Note:** Update `SDK_JAR` and `OUT_APK` inside `build_apk.sh` if building on a different environment. Never commit your `.keystore` file to a public repository.
+
+---
+
+## Release & Versioning Workflow
+
+To ship an update so existing users receive it in-app:
+
+1. Bump both `versionCode` and `versionName` in:
+   - `AndroidManifest.xml`
+   - `src/com/jitendra/swiftlite/AppConfig.java`
+2. Rebuild `Tessel.apk` using the **same private release keystore** (so Android allows seamless in-place updates).
+3. Create a new GitHub Release tagged `vX.Y.Z` (e.g. `v1.2.2`) and attach `Tessel.apk`.
+
+---
+
+## Changelog
+
+### `v1.2.1` (Build 4)
+- Connected in-app `UpdateChecker` to `jdhurwe2409-ctrl/Tessel-Browser-`.
+- Added `.gitignore`, MIT `LICENSE`, and complete documentation.
+
+### `v1.2.0` (Build 3)
+- Renamed browser to **Tessel**.
+- Fixed Home Screen speed-dial layout into 2 crisp 4-column rows with centered brand logos above labels.
+- Upgraded Downloads Manager with real file deletion (`Delete` / `Delete All`) synced with device storage.
+
+### `v1.1.0` (Build 2)
+- Added modern dark bottom-sheet 3-dot Menu with quick-action icons and toggle chips.
+- Replaced tab list with 2-column card-based Tab Switcher.
+- Added in-app Downloads Manager with live progress bars and byte counters.
+- Replaced text initials with real vector brand logos in rounded square tiles.
+
+### `v1.0.0` (Build 1)
+- Initial release with 1-active-tab RAM saver, Ad/Popup Shield, fullscreen video, DRM support, and bookmarks/history.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
